@@ -1,107 +1,94 @@
-<section id="divisi" class="py-20 bg-offwhite text-stone-900 border-b border-stone-200">
-    <div class="w-full px-6 lg:px-35">
-        {{-- Bento Grid Collage Container --}}
-        <div
-            class="relative w-full rounded-2xl lg:rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-xs">
-            {{-- 4 Columns x 2 Rows Bento Grid --}}
-            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:[direction:rtl]">
+@php
+    $dbDivisions = $divisis ?? collect();
+@endphp
 
-                {{-- 1. Overview Lead Block (Row 1, Cols 1 & 2 on Desktop) --}}
-                <div
-                    class="col-span-1 sm:col-span-2 lg:col-span-2 lg:col-start-3 lg:row-start-1 [direction:ltr] p-8 sm:p-10 lg:p-12 flex flex-col justify-start bg-white/90 backdrop-blur-xs">
-                    <div class="max-w-md space-y-3">
-                        <h2
-                            class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-stone-900 leading-tight text-balance">
-                            Divisi Operasional Lapangan
-                        </h2>
-                        <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed text-pretty">
-                            Spesialisasi penjelajahan alam bebas yang menjadi fondasi kompetensi teknis, disiplin
-                            keselamatan, dan penguasaan medan setiap rimbawan SEMAR RIMBA.
-                        </p>
-                        <div
-                            class="pt-8 flex items-end justify-start bg-white/90 backdrop-blur-xs border-t border-stone-100 sm:border-t-0">
-                            <a href="#kontak"
-                                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-black text-stone-900 hover:text-gold transition-colors">
-                                <span>Konsultasi &amp; Gabung Divisi</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                    stroke-linecap="round" stroke-linejoin="round"
-                                    class="size-4 text-gold group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">
-                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div
-                    class="contents [&>article]:[direction:ltr] [&>article:nth-child(1)]:lg:col-start-2 [&>article:nth-child(1)]:lg:row-start-1 [&>article:nth-child(2)]:lg:col-start-1 [&>article:nth-child(2)]:lg:row-start-1">
-                    {{-- 2. Card 1: Gunung Hutan (Row 1, Col 3 on Desktop) --}}
-                    <article
-                        class="relative overflow-hidden group aspect-[4/4.5] sm:aspect-auto lg:aspect-auto min-h-[290px] sm:min-h-[310px] lg:min-h-[300px] bg-stone-900">
-                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop"
-                            alt="Divisi Gunung Hutan SEMAR RIMBA"
-                            class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                            loading="lazy" />
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-[#080A08] via-[#080A08]/50 to-transparent transition-opacity duration-300 group-hover:opacity-90">
-                        </div>
-
-                        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white z-10">
-                            <h4
-                                class="text-base sm:text-lg font-black leading-tight tracking-tight text-white group-hover:text-gold transition-colors">
-                                Gunung Hutan
-                            </h4>
-                            <p class="text-xs text-stone-300 font-medium leading-normal mt-1">
-                                Navigasi Darat &amp; Survival
-                            </p>
-                        </div>
-                    </article>
-
-                    {{-- 3. Card 2: Panjat Tebing (Row 1, Col 4 on Desktop) --}}
-                    <article
-                        class="relative overflow-hidden group aspect-[4/4.5] sm:aspect-auto lg:aspect-auto min-h-[290px] sm:min-h-[310px] lg:min-h-[300px] bg-stone-900">
-                        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=800&auto=format&fit=crop"
-                            alt="Divisi Panjat Tebing SEMAR RIMBA"
-                            class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                            loading="lazy" />
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-[#080A08] via-[#080A08]/50 to-transparent transition-opacity duration-300 group-hover:opacity-90">
-                        </div>
-
-                        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white z-10">
-                            <h4
-                                class="text-base sm:text-lg font-black leading-tight tracking-tight text-white group-hover:text-gold transition-colors">
-                                Panjat Tebing
-                            </h4>
-                            <p class="text-xs text-stone-300 font-medium leading-normal mt-1">
-                                Rock Climbing &amp; Rigging
-                            </p>
-                        </div>
-                    </article>
-
-                    <article
-                        class="relative overflow-hidden group aspect-[4/4.5] sm:aspect-auto lg:aspect-auto min-h-[290px] sm:min-h-[310px] lg:min-h-[300px] bg-stone-900">
-                        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=800&auto=format&fit=crop"
-                            alt="Divisi Panjat Tebing SEMAR RIMBA"
-                            class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                            loading="lazy" />
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-[#080A08] via-[#080A08]/50 to-transparent transition-opacity duration-300 group-hover:opacity-90">
-                        </div>
-
-                        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white z-10">
-                            <h4
-                                class="text-base sm:text-lg font-black leading-tight tracking-tight text-white group-hover:text-gold transition-colors">
-                                Panjat Tebing
-                            </h4>
-                            <p class="text-xs text-stone-300 font-medium leading-normal mt-1">
-                                Rock Climbing &amp; Rigging
-                            </p>
-                        </div>
-                    </article>
-                </div>
+<section id="divisi" class="py-20 bg-offwhite text-stone-900 border-b border-stone-200 overflow-hidden">
+    <div class="w-full px-6 lg:px-35" x-data="{ openIndex: 0 }">
+        {{-- Editorial Section Header --}}
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b-2 border-stone-900">
+            <div class="max-w-2xl">
+                <h2 data-reveal="up"
+                    class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-stone-900 leading-tight text-balance">
+                    Divisi Operasional Lapangan
+                </h2>
+                <p data-reveal="up" style="--reveal-delay: 80ms"
+                    class="mt-3 text-base sm:text-lg text-stone-600 leading-relaxed text-pretty">
+                    Spesialisasi penjelajahan alam bebas yang menjadi fondasi kompetensi teknis, disiplin keselamatan,
+                    dan penguasaan medan setiap rimbawan SEMAR RIMBA.
+                </p>
             </div>
+
+            <a data-reveal="side" style="--reveal-delay: 120ms" href="#kontak"
+                class="group inline-flex items-center gap-2 text-sm font-black text-stone-900 underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-hover transition-colors shrink-0 self-start sm:self-end focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xs">
+                <span>Lihat Divisi</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="size-4 text-gold-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+            </a>
         </div>
+
+        @if ($dbDivisions->isEmpty())
+            <div data-reveal="up" class="py-14 border-b border-stone-300/80 text-center">
+                <p class="text-base sm:text-lg font-semibold text-stone-600">
+                    Belum ada divisi
+                </p>
+            </div>
+        @else
+            {{-- Minimalist Typographic Ledger --}}
+            <div class="divide-y divide-stone-300/80 border-b border-stone-300/80">
+                @foreach ($dbDivisions as $index => $divisi)
+                    <article data-reveal="up" style="--reveal-delay: {{ min($index * 70, 280) }}ms">
+                        <button type="button"
+                            @click="openIndex = openIndex === {{ $index }} ? null : {{ $index }}"
+                            :aria-expanded="(openIndex === {{ $index }}).toString()"
+                            aria-controls="divisi-panel-{{ $index }}"
+                            class="w-full py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xs">
+                            <h3 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight transition-colors"
+                                :class="openIndex === {{ $index }} ? 'text-stone-950' : 'text-stone-800 group-hover:text-gold-hover'">
+                                {{ $divisi->nama }}
+                            </h3>
+
+                            <span
+                                class="shrink-0 size-9 rounded-full border flex items-center justify-center transition-all duration-300"
+                                :class="openIndex === {{ $index }}
+                                    ? 'bg-stone-900 text-gold border-stone-900 rotate-45'
+                                    : 'border-stone-300 text-stone-600 group-hover:border-stone-900 group-hover:text-stone-900'"
+                                aria-hidden="true">
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                                </svg>
+                            </span>
+                        </button>
+
+                        <div id="divisi-panel-{{ $index }}"
+                            x-show="openIndex === {{ $index }}"
+                            @if ($index !== 0) x-cloak @endif
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 -translate-y-2"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 -translate-y-1"
+                            class="pb-8 pt-1 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
+                            <div class="md:col-span-5 relative h-52 sm:h-56 rounded-xl overflow-hidden bg-stone-900">
+                                <img src="{{ filled($divisi->image_url) ? $divisi->image_url : asset('images/no-image.jpg') }}"
+                                    alt="Divisi {{ $divisi->nama }} SEMAR RIMBA"
+                                    class="size-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+                                    loading="lazy" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#080A08]/45 via-transparent to-transparent pointer-events-none"></div>
+                            </div>
+
+                            <div class="md:col-span-7">
+                                <p class="text-sm sm:text-base text-stone-700 leading-relaxed text-pretty max-w-2xl">
+                                    {{ filled($divisi->deskripsi) ? $divisi->deskripsi : 'Belum ada deskripsi untuk divisi ini.' }}
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        @endif
     </div>
 </section>

@@ -1,10 +1,9 @@
-<x-layouts::auth :title="__('Log in')">
+<x-layouts::auth :title="__('Masuk')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+        <x-auth-header :title="__('Masuk ke akun Anda')" :description="__('Masukkan email dan kata sandi Anda di bawah ini untuk masuk')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
-
 
         <form
             method="POST"
@@ -18,7 +17,7 @@
             <!-- Email Address -->
             <flux:input
                 name="email"
-                :label="__('Email address')"
+                :label="__('Alamat email')"
                 :value="old('email')"
                 type="email"
                 required
@@ -31,23 +30,23 @@
             <div class="relative">
                 <flux:input
                     name="password"
-                    :label="__('Password')"
+                    :label="__('Kata sandi')"
                     type="password"
                     required
                     autocomplete="current-password"
-                    :placeholder="__('Password')"
+                    :placeholder="__('Kata sandi')"
                     viewable
                 />
 
                 @if (Route::has('password.request'))
                     <flux:link class="absolute top-0 text-sm inset-e-0" :href="route('password.request')" wire:navigate>
-                        {{ __('Forgot your password?') }}
+                        {{ __('Lupa kata sandi?') }}
                     </flux:link>
                 @endif
             </div>
 
             <!-- Remember Me -->
-            <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
+            <flux:checkbox name="remember" :label="__('Ingat saya')" :checked="old('remember')" />
 
             <div class="flex items-center justify-end">
                 <flux:button
@@ -58,7 +57,7 @@
                     x-bind:disabled="submitting"
                 >
                     <flux:icon.arrow-path x-show="submitting" x-cloak class="size-4 animate-spin" />
-                    <span>{{ __('Log in') }}</span>
+                    <span>{{ __('Masuk') }}</span>
                 </flux:button>
             </div>
         </form>

@@ -50,6 +50,12 @@ return [
         'title' => 'Pengurus',
     ],
     [
+        'icon' => 'building-office-2',
+        'route' => 'admin.organization-profile.edit',
+        'current' => 'admin.organization-profile.*',
+        'title' => 'Profil & Kontak',
+    ],
+    [
         'icon' => 'chart-bar',
         'route' => 'admin.reports.index',
         'current' => 'admin.reports.*',

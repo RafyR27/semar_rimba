@@ -1,14 +1,13 @@
-@php($profile = \App\Models\OrganizationProfile::current())
 @php($hasInstagram = filled($profile?->instagram_url))
 @php($hasTiktok = filled($profile?->tiktok_url))
 @if ($hasInstagram || $hasTiktok)
-<section id="medsos" class="py-15 bg-offwhite text-stone-900 border-t border-stone-300">
+<section id="medsos" class="py-15 bg-offwhite text-stone-900 border-t border-stone-300 overflow-hidden">
     <div class="w-full px-6 lg:px-35 flex md:flex-row flex-col justify-between items-center gap-5">
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-stone-900 leading-tight text-balance">
+        <h2 data-reveal="up" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-stone-900 leading-tight text-balance">
             Lebih dekat dengan kami
         </h2>
 
-        <div class="gap-5 flex">
+        <div data-reveal="side" style="--reveal-delay: 100ms" class="gap-5 flex">
             @if ($hasInstagram)
             <a href="{{ $profile->instagram_url }}" aria-label="Instagram" class="group bg-white hover:bg-gold text-stone-900 hover:text-white rounded-full p-3 transition-colors duration-300 inline-flex items-center justify-center shadow-xs">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"

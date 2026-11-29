@@ -1,10 +1,10 @@
 <section id="rangkaian" class="py-20 bg-gold relative overflow-hidden">
     <div class="relative w-full px-6 lg:px-35">
         <div class="max-w-3xl">
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-tight text-balance">
+            <h2 data-reveal="up" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-tight text-balance">
                 Jalur Menuju Syal Kuning
             </h2>
-            <p class="mt-4 text-base sm:text-lg  leading-relaxed text-pretty">
+            <p data-reveal="up" style="--reveal-delay: 100ms" class="mt-4 text-base sm:text-lg  leading-relaxed text-pretty">
                 Setiap anggota Semar Rimba dibina secara bertahap, dari pendidikan &amp; latihan dasar sampai penyematan
                 syal kuning.
             </p>
@@ -15,7 +15,7 @@
             <div class="swiper-wrapper lg:!transform-none lg:!grid lg:grid-cols-4 lg:gap-8 ">
                 {{-- Activity 1: DIKLAT --}}
                 <article class="swiper-slide lg:!w-auto lg:!h-auto rounded-md flex flex-col justify-between">
-                    <div class="space-y-4">
+                    <div data-reveal="card" style="--reveal-delay: 0ms" class="space-y-4">
                         <div class="relative h-56 rounded-md overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000&auto=format&fit=crop"
                                 alt="Pendidikan dan Latihan Dasar DIKLAT SEMAR RIMBA" class="size-full object-cover"
@@ -41,7 +41,7 @@
 
                 {{-- Activity 2: DIKLAT --}}
                 <article class="swiper-slide lg:!w-auto lg:!h-auto rounded-md flex flex-col justify-between">
-                    <div class="space-y-4">
+                    <div data-reveal="card" style="--reveal-delay: 80ms" class="space-y-4">
                         <div class="relative h-56 rounded-md overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000&auto=format&fit=crop"
                                 alt="Pendidikan dan Latihan Dasar DIKLAT SEMAR RIMBA" class="size-full object-cover"
@@ -67,7 +67,7 @@
 
                 {{-- Activity 3: DIKLAT --}}
                 <article class="swiper-slide lg:!w-auto lg:!h-auto rounded-md flex flex-col justify-between">
-                    <div class="space-y-4">
+                    <div data-reveal="card" style="--reveal-delay: 160ms" class="space-y-4">
                         <div class="relative h-56 rounded-md overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000&auto=format&fit=crop"
                                 alt="Pendidikan dan Latihan Dasar DIKLAT SEMAR RIMBA" class="size-full object-cover"
@@ -93,7 +93,7 @@
 
                 {{-- Activity 4: DIKLAT --}}
                 <article class="swiper-slide lg:!w-auto lg:!h-auto rounded-md flex flex-col justify-between">
-                    <div class="space-y-4">
+                    <div data-reveal="card" style="--reveal-delay: 240ms" class="space-y-4">
                         <div class="relative h-56 rounded-md overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000&auto=format&fit=crop"
                                 alt="Pendidikan dan Latihan Dasar DIKLAT SEMAR RIMBA" class="size-full object-cover"

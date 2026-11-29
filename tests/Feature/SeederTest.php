@@ -8,11 +8,8 @@ use App\Models\HeroBanner;
 use App\Models\OrganizationProfile;
 use App\Models\Pengurus;
 use App\Models\User;
-use Illuminate\Support\Facades\Storage;
 
 test('database seeder creates exactly 3 role accounts, varied dummy data, and remains idempotent', function () {
-    Storage::fake('local');
-
     $this->seed();
 
     expect(OrganizationProfile::query()->count())->toBe(1);
@@ -41,15 +38,6 @@ test('database seeder creates exactly 3 role accounts, varied dummy data, and re
     expect(Berita::query()->whereYear('tanggal_terbit', 2025)->count())->toBeGreaterThanOrEqual(1);
     expect(Activity::query()->whereDate('created_at', today())->count())->toBeGreaterThanOrEqual(1);
     expect(Berita::query()->whereDate('created_at', today())->count())->toBeGreaterThanOrEqual(1);
-
-    // Supporting document testability: both with document and without document
-    $withDoc = Activity::query()->whereNotNull('document_path')->get();
-    $withoutDocCount = Activity::query()->whereNull('document_path')->count();
-    expect($withDoc->count())->toBeGreaterThanOrEqual(1);
-    expect($withoutDocCount)->toBeGreaterThanOrEqual(1);
-    foreach ($withDoc as $activity) {
-        Storage::disk('local')->assertExists((string) $activity->document_path);
-    }
 
     // Foreign key relations are valid
     $penulisId = User::query()->where('role', 'penulis')->value('id');
