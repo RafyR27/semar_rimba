@@ -12,7 +12,6 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 
 class DemoDataSeeder extends Seeder
 {
@@ -268,7 +267,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'archived',
                 'owner' => $penulis,
                 'summary' => 'Simulasi perjalanan lintas jalur untuk mencatat kondisi pos perkemahan, sumber air, serta waktu tempuh antar sektor.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-evaluasi-sop-pendakian-2025',
@@ -280,7 +278,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'archived',
                 'owner' => $penulis,
                 'summary' => 'Peninjauan daftar periksa peralatan individu, prosedur komunikasi radio lapangan, dan alur evakuasi darurat.',
-                'has_document' => false,
             ],
 
             // 2026 Multi-month varied themes
@@ -294,7 +291,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Program penguatan daya tahan kardiovaskular dan pengenalan manajemen beban ransel bagi calon anggota ekspedisi.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-ekspedisi-ciremai-selatan',
@@ -306,7 +302,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Simulasi pendakian jarak menengah dengan fokus pencatatan koordinat titik rawan kabut dan pembaruan peta jalur.',
-                'has_document' => 'proposal-ekspedisi-ciremai.pdf',
             ],
             [
                 'slug' => 'sim-diklatsar-rimbawan-xxviii',
@@ -318,7 +313,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Tahapan pembinaan lapangan untuk melatih kerja sama regu, manajemen perlengkapan, serta etika berinteraksi dengan alam.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-pelatihan-navigasi-burangrang',
@@ -330,7 +324,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Praktik teknik resection, intersection, serta pembacaan kontur bukit dan lembah menggunakan peta rupa bumi dan kompas bidik.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-konservasi-hulu-citarum',
@@ -342,7 +335,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Kegiatan penanaman bibit pohon keras lokal serta pemantauan pertumbuhan tegakan muda bersama relawan setempat.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-survival-edukasi-outdoor-rahong',
@@ -354,7 +346,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Materi pembuatan bivak darurat, teknik penyaringan air sederhana, pengendalian hipotermia, dan pengenalan jejak medan.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-aksi-bersih-cikapundung',
@@ -366,7 +357,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Aksi pembersihan sampah plastik, pemilahan limbah terukur, dan sosialisasi pengurangan plastik sekali pakai.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-observasi-lingkungan-patengan',
@@ -378,7 +368,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'published',
                 'owner' => $penulis,
                 'summary' => 'Pengamatan kondisi tutupan kanopi, kualitas mata air pegunungan, dan pencatatan visual jenis tumbuhan bawah.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-bakti-sosial-desa-binaan',
@@ -390,7 +379,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'archived',
                 'owner' => $penulis,
                 'summary' => 'Penyaluran paket kebutuhan sekolah dan simulasi jalur evakuasi mandiri bersama perangkat desa dan karang taruna.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-vertical-rescue-citatah',
@@ -402,7 +390,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'review',
                 'owner' => $penulis,
                 'summary' => 'Simulasi penurunan korban menggunakan sistem katrol dan pengamanan tali ganda pada dinding tebing.',
-                'has_document' => false,
             ],
 
             // Current month & today records (for W8 today/month cards and W9 current month filters)
@@ -416,7 +403,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'review',
                 'owner' => $penulis,
                 'summary' => 'Latihan pemetaan poligon lorong gua dan pengecekan kadar udara pada jalur pengamatan speleologi.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-arung-jeram-cimanuk-rescue',
@@ -428,7 +414,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'review',
                 'owner' => $penulis,
                 'summary' => 'Pelatihan teknik lempar tali penyelamat (throw bag), pembalikan perahu karet, dan pengamanan awak perahu.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-zero-waste-papandayan',
@@ -440,7 +425,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'review',
                 'owner' => $penulis,
                 'summary' => 'Simulasi pencatatan logistik bebas kemasan sekali pakai sebelum keberangkatan dan penimbangan sampah turun.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-rancangan-ekspedisi-argopuro',
@@ -452,7 +436,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'draft',
                 'owner' => $penulis,
                 'summary' => 'Penyusunan rencana rute harian, kebutuhan logistik tim inti, serta surat izin koordinasi jalur konservasi.',
-                'has_document' => 'draf-rencana-argopuro.pdf',
             ],
             [
                 'slug' => 'sim-draf-diklat-ruang-orientasi',
@@ -464,7 +447,6 @@ class DemoDataSeeder extends Seeder
                 'status' => 'draft',
                 'owner' => $penulis,
                 'summary' => 'Penyusunan materi pembekalan ruang mencakup meteorologi praktis, etika rimbawan, dan pertolongan pertama.',
-                'has_document' => false,
             ],
             [
                 'slug' => 'sim-draf-musyawarah-program-kerja',
@@ -476,22 +458,10 @@ class DemoDataSeeder extends Seeder
                 'status' => 'draft',
                 'owner' => $penulis,
                 'summary' => 'Rancangan jadwal program kerja lintas empat matra, pembagian penanggung jawab, dan evaluasi inventaris alat.',
-                'has_document' => false,
             ],
         ];
 
         foreach ($items as $index => $item) {
-            $documentAttributes = [
-                'document_path' => null,
-                'document_original_name' => null,
-                'document_mime_type' => null,
-                'document_size' => null,
-            ];
-
-            if (is_string($item['has_document'])) {
-                $documentAttributes = $this->ensureDemoPdfDocument($item['has_document'], $item['title']);
-            }
-
             $attributes = Activity::factory()->make([
                 'user_id' => $penulis->id,
                 'title' => $item['title'],
@@ -500,7 +470,6 @@ class DemoDataSeeder extends Seeder
                 'location' => $item['location'],
                 'event_date' => $item['event_date'],
                 'description' => '<p>'.$item['summary'].'</p><ul><li>Lokasi simulasi: '.$item['location'].'</li><li>Kategori: '.$item['category'].'</li><li>Penanggung jawab pencatatan: '.$penulis->name.'</li></ul>',
-                ...$documentAttributes,
                 'status' => $item['status'],
                 'is_active' => $item['status'] === 'published',
                 'order' => $index + 1,
@@ -725,35 +694,5 @@ class DemoDataSeeder extends Seeder
                 $berita->update(['user_id' => $penulis->id]);
             }
         }
-    }
-
-    /**
-     * Create a tiny valid dummy PDF in private storage if it does not already exist.
-     *
-     * @return array{
-     *     document_path: string,
-     *     document_original_name: string,
-     *     document_mime_type: string,
-     *     document_size: int
-     * }
-     */
-    protected function ensureDemoPdfDocument(string $fileName, string $title): array
-    {
-        $path = 'activity-documents/'.$fileName;
-        $safeTitle = str_replace(['(', ')', '\\'], '', $title);
-        $content = "%PDF-1.4\n1 0 obj<<>>endobj\n2 0 obj<< /Length 44 >>stream\nBT /F1 12 Tf 72 720 Td ({$safeTitle}) Tj ET\nendstream\nendobj\ntrailer<<>>\n%%EOF\n";
-
-        if (! Storage::disk('local')->exists($path)) {
-            Storage::disk('local')->put($path, $content);
-        }
-
-        $size = Storage::disk('local')->size($path);
-
-        return [
-            'document_path' => $path,
-            'document_original_name' => $fileName,
-            'document_mime_type' => 'application/pdf',
-            'document_size' => $size,
-        ];
     }
 }

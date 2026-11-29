@@ -106,7 +106,7 @@ test('admin dashboard displays actual database statistics for users, editorial r
     $response = $this->actingAs($admin)->get(route('admin.dashboard'));
 
     $response->assertOk()
-        ->assertViewIs('dashboard.admin')
+        ->assertViewIs('private.dashboard.admin')
         ->assertViewHas('userStats', [
             'total' => 4,
             'active' => 3,
@@ -176,7 +176,7 @@ test('staff dashboard displays operational metrics without administrative user m
     $response = $this->actingAs($staff)->get(route('staff.dashboard'));
 
     $response->assertOk()
-        ->assertViewIs('dashboard.staff')
+        ->assertViewIs('private.dashboard.staff')
         ->assertViewMissing('userStats')
         ->assertViewHas('reviewQueue', [
             'total' => 2,
@@ -257,7 +257,7 @@ test('penulis dashboard only counts and lists content owned by the authenticated
     $response = $this->actingAs($penulis)->get(route('penulis.dashboard'));
 
     $response->assertOk()
-        ->assertViewIs('dashboard.penulis')
+        ->assertViewIs('private.dashboard.penulis')
         ->assertViewHas('activityStats', [
             'draft' => 1,
             'review' => 1,

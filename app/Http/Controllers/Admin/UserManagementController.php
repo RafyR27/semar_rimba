@@ -39,7 +39,7 @@ class UserManagementController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.users-management.index', [
+        return view('private.users-management.index', [
             'users' => $users,
             'search' => $search,
             'role' => $role,

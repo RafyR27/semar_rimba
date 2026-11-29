@@ -44,6 +44,12 @@ return [
         'title' => 'Pengurus',
     ],
     [
+        'icon' => 'building-office-2',
+        'route' => 'staff.organization-profile.edit',
+        'current' => 'staff.organization-profile.*',
+        'title' => 'Profil & Kontak',
+    ],
+    [
         'icon' => 'chart-bar',
         'route' => 'staff.reports.index',
         'current' => 'staff.reports.*',

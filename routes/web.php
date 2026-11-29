@@ -1,33 +1,30 @@
 <?php
 
-use App\Http\Controllers\Admin\ActivityController;
-use App\Http\Controllers\Admin\BeritaController as AdminBeritaController;
-use App\Http\Controllers\Admin\DivisiController;
-use App\Http\Controllers\Admin\GalleryController;
-use App\Http\Controllers\Admin\HeroBannerController;
-use App\Http\Controllers\Admin\OrganizationProfileController;
-use App\Http\Controllers\Admin\PengurusController;
 use App\Http\Controllers\Admin\UserManagementController;
-use App\Http\Controllers\BeritaController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\KegiatanController;
-use App\Http\Controllers\ReportController;
-use App\Models\HeroBanner;
+use App\Http\Controllers\Private\ActivityController;
+use App\Http\Controllers\Private\BeritaController as AdminBeritaController;
+use App\Http\Controllers\Private\DashboardController;
+use App\Http\Controllers\Private\DivisiController;
+use App\Http\Controllers\Private\GalleryController;
+use App\Http\Controllers\Private\HeroBannerController;
+use App\Http\Controllers\Private\OrganizationProfileController;
+use App\Http\Controllers\Private\PengurusController;
+use App\Http\Controllers\Private\ReportController;
+use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/tentang', 'tentang')->name('tentang');
-Route::view('/kegiatan', 'kegiatan')->name('kegiatan');
-Route::get('/kegiatan/{activity:slug}', [KegiatanController::class, 'show'])->name('kegiatan.show');
+// Public
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/tentang', [PublicController::class, 'tentang'])->name('tentang');
+Route::get('/divisi', [PublicController::class, 'divisi'])->name('divisi.index');
+Route::get('/galeri', [PublicController::class, 'galeri'])->name('galeri.index');
+Route::get('/kontak', [PublicController::class, 'kontak'])->name('kontak.index');
+Route::get('/kegiatan', [PublicController::class, 'kegiatan'])->name('kegiatan');
+Route::get('/kegiatan/{activity:slug}', [PublicController::class, 'kegiatanShow'])->name('kegiatan.show');
+Route::get('/berita', [PublicController::class, 'berita'])->name('berita.index');
+Route::get('/berita/{berita:slug}', [PublicController::class, 'beritaShow'])->name('berita.show');
 
-Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
-Route::get('/berita/{berita:slug}', [BeritaController::class, 'show'])->name('berita.show');
-
-Route::get('/', function () {
-    return view('welcome', [
-        'heroBanners' => HeroBanner::active()->ordered()->get(),
-    ]);
-})->name('home');
-
+// Auth
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
         $targetRoute = match (auth()->user()?->role) {
@@ -39,6 +36,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return redirect()->route($targetRoute);
     })->name('dashboard');
 
+    // Admin
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('dashboard', [DashboardController::class, 'admin'])->name('dashboard');
         Route::get('users-management', [UserManagementController::class, 'index'])
@@ -59,9 +57,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('activities/{activity}/status', [ActivityController::class, 'updateStatus'])
             ->whereNumber('activity')
             ->name('activities.status');
-        Route::get('activities/{activity}/document', [ActivityController::class, 'downloadDocument'])
-            ->whereNumber('activity')
-            ->name('activities.document');
         Route::resource('activities', ActivityController::class)
             ->parameters(['activities' => 'activity'])
             ->whereNumber('activity')
@@ -81,6 +76,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->whereNumber('berita')
             ->only(['index', 'destroy']);
 
+        Route::get('organization-profile', [OrganizationProfileController::class, 'edit'])
+            ->name('organization-profile.edit');
+        Route::put('organization-profile', [OrganizationProfileController::class, 'update'])
+            ->name('organization-profile.update');
+
         Route::patch('divisi/{divisi}/toggle', [DivisiController::class, 'toggleActive'])
             ->name('divisi.toggle');
         Route::resource('divisi', DivisiController::class)
@@ -97,6 +97,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('laporan/export', [ReportController::class, 'export'])->name('reports.export');
     });
 
+    // Staff
     Route::prefix('staff')->name('staff.')->middleware('role:staff')->group(function () {
         Route::get('dashboard', [DashboardController::class, 'staff'])->name('dashboard');
 
@@ -109,9 +110,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('activities/{activity}/status', [ActivityController::class, 'updateStatus'])
             ->whereNumber('activity')
             ->name('activities.status');
-        Route::get('activities/{activity}/document', [ActivityController::class, 'downloadDocument'])
-            ->whereNumber('activity')
-            ->name('activities.document');
         Route::resource('activities', ActivityController::class)
             ->parameters(['activities' => 'activity'])
             ->whereNumber('activity')
@@ -150,14 +148,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('laporan/export', [ReportController::class, 'export'])->name('reports.export');
     });
 
+    // Penulis
     Route::prefix('penulis')->name('penulis.')->middleware('role:penulis')->group(function () {
         Route::get('dashboard', [DashboardController::class, 'penulis'])->name('dashboard');
 
         Route::patch('activities/{activity}/status', [ActivityController::class, 'updateStatus'])
             ->name('activities.status');
-        Route::get('activities/{activity}/document', [ActivityController::class, 'downloadDocument'])
-            ->whereNumber('activity')
-            ->name('activities.document');
         Route::resource('activities', ActivityController::class)
             ->parameters(['activities' => 'activity'])
             ->except(['show']);

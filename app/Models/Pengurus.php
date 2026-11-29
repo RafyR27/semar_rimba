@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['nama', 'nim', 'jabatan', 'divisi_id', 'angkatan', 'is_active'])]
+#[Fillable(['nama', 'nim', 'jabatan', 'divisi_id', 'angkatan', 'image_url', 'image_public_id', 'is_active'])]
 class Pengurus extends Model
 {
     /** @use HasFactory<PengurusFactory> */

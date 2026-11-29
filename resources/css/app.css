@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import '../../vendor/livewire/flux/dist/flux.css';
+@import "tailwindcss";
+@import "../../vendor/livewire/flux/dist/flux.css";
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -9,7 +9,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
 
     --font-yellow: "Yellowtail", cursive;
 
@@ -55,7 +58,6 @@
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
@@ -70,7 +72,7 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],
@@ -78,7 +80,6 @@ textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
-
 
 :root {
     --forest: #142e24;
@@ -152,4 +153,152 @@ select:focus[data-flux-control] {
     opacity: 0.85;
 }
 
+/* Homepage Hero Opening Choreography */
+@keyframes heroBackdropSettle {
+    0% {
+        opacity: 0.2;
+        transform: scale(1.07);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
 
+@keyframes heroTitleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(22px);
+        clip-path: inset(-12% -8% 100% -8%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(-12% -8% -20% -8%);
+    }
+}
+
+@keyframes heroRiseIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroCtaIn {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heroFadeGentle {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.hero-backdrop-enter {
+    animation: heroBackdropSettle 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title-enter {
+    animation: heroTitleReveal 720ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.hero-subtitle-enter {
+    animation: heroRiseIn 640ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+.hero-desc-enter {
+    animation: heroRiseIn 640ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both;
+}
+
+.hero-cta-enter {
+    animation: heroCtaIn 580ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.hero-stat-enter {
+    animation: heroRiseIn 560ms cubic-bezier(0.16, 1, 0.3, 1)
+        calc(520ms + var(--stat-index, 0) * 65ms) both;
+}
+
+.hero-swiper .swiper-slide:not(.swiper-slide-active),
+.kegiatan-swiper .swiper-slide:not(.swiper-slide-active) {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-backdrop-enter,
+    .hero-title-enter,
+    .hero-subtitle-enter,
+    .hero-desc-enter,
+    .hero-cta-enter,
+    .hero-stat-enter {
+        animation: heroFadeGentle 260ms ease-out 0ms both;
+    }
+}
+
+/* Homepage Scroll Reveal Choreography */
+[data-reveal] {
+    transition-property: opacity, transform;
+    transition-duration: 680ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="image"] {
+    transition-duration: 880ms;
+}
+
+[data-reveal="card"] {
+    transition-duration: 640ms;
+}
+
+[data-reveal].is-reveal-ready {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+}
+
+[data-reveal="image"].is-reveal-ready {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+[data-reveal="card"].is-reveal-ready {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+[data-reveal="side"].is-reveal-ready {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+}
+
+[data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal].is-reveal-ready,
+    [data-reveal].is-revealed {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

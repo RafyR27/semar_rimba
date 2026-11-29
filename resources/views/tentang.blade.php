@@ -5,7 +5,9 @@
 
     @include('partials.tentang.visi-misi')
 
-    @include('partials.tentang.syal-kuning')
+    @include('partials.tentang.pengurus')
+
+    @include('partials.tentang.galeri')
 
     @include('partials.homepage.medsos')
 </x-layouts::public>

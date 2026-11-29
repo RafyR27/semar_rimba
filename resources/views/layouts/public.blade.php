@@ -1,69 +1,3 @@
-@php
-    // Dynamic query with safe fallback when database tables/models exist in the future
-    $kegiatans = class_exists(\App\Models\Kegiatan::class) && \Illuminate\Support\Facades\Schema::hasTable('kegiatans')
-        ? \App\Models\Kegiatan::latest()->take(4)->get()
-        : collect([
-            (object) [
-                'title' => 'Pendidikan & Latihan Dasar (DIKLAT)',
-                'desc' => 'Kaderisasi wajib calon rimbawan baru untuk ketahanan fisik, mental, dan teknik navigasi darat.',
-                'url' => '#kaderisasi',
-                'badge' => 'Wajib',
-            ],
-            (object) [
-                'title' => 'Ekspedisi Rimba Tropis',
-                'desc' => 'Penjelajahan dan perintisan jalur alam bebas pada kawasan pegunungan tropis nusantara.',
-                'url' => '#ekspedisi',
-                'badge' => 'Ekspedisi',
-            ],
-            (object) [
-                'title' => 'Bakti Lingkungan & Konservasi',
-                'desc' => 'Aksi nyata advokasi kelestarian ekologi, penanaman bibit pohon, dan operasi bersih gunung.',
-                'url' => '#konservasi',
-                'badge' => 'Sosial',
-            ],
-        ]);
-
-    $divisis = class_exists(\App\Models\Divisi::class) && \Illuminate\Support\Facades\Schema::hasTable('divisis')
-        ? \App\Models\Divisi::query()->where('is_active', true)->orderBy('nama')->get()->map(fn ($divisi, $index) => (object) [
-            'title' => $divisi->nama,
-            'desc' => $divisi->deskripsi ?: 'Spesialisasi penjelajahan alam bebas SEMAR RIMBA.',
-            'url' => '#divisi',
-            'matra' => 'Divisi ' . ($index + 1),
-        ])
-        : collect([
-            (object) [
-                'title' => 'Gunung Hutan',
-                'desc' => 'Navigasi darat, perintisan jalur rimba, bivak, dan survival pegunungan.',
-                'url' => '#divisi',
-                'matra' => 'Matra I',
-            ],
-            (object) [
-                'title' => 'Panjat Tebing',
-                'desc' => 'Artificial & free climbing, ascending-descending, pemetaan tebing, dan rigging.',
-                'url' => '#divisi',
-                'matra' => 'Matra II',
-            ],
-            (object) [
-                'title' => 'Arung Jeram',
-                'desc' => 'White water rafting (ORAD), hidrologi arus sungai liar, dan self-rescue.',
-                'url' => '#divisi',
-                'matra' => 'Matra III',
-            ],
-            (object) [
-                'title' => 'Susur Gua',
-                'desc' => 'Caving & speleologi, Single Rope Technique (SRT), dan hidrologi bawah tanah.',
-                'url' => '#divisi',
-                'matra' => 'Matra IV',
-            ],
-            (object) [
-                'title' => 'Konservasi & SAR',
-                'desc' => 'Pelestarian ekosistem rimba, reboisasi, dan kesiapsiagaan operasi kemanusiaan.',
-                'url' => '#divisi',
-                'matra' => 'Matra V',
-            ],
-        ]);
-@endphp
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 
@@ -177,42 +111,37 @@
                     @endif
                 </a>
 
-                {{-- Item: Divisi --}}
-                <a href="{{ route('home') }}#divisi"
-                    @mouseenter="openMenu('divisi')"
+                {{-- Item: Divisi (Direct Link) --}}
+                <a href="{{ route('divisi.index') }}"
+                    @mouseenter="scheduleClose()"
                     @click="closeMenuImmediately()"
-                    class="relative h-full flex items-center gap-1.5 transition font-medium focus:outline-none"
-                    :class="activeMenu === 'divisi' ? 'text-gold' : 'text-stone-300 hover:text-gold'">
+                    class="relative h-full flex items-center transition text-sm sm:text-sm font-medium focus:outline-none {{ request()->routeIs('divisi.*') ? 'text-gold' : 'text-stone-300 hover:text-gold' }}">
                     <span>Divisi</span>
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-chevron-down preview-icon transition-transform duration-200"
-                        :class="activeMenu === 'divisi' ? 'rotate-180 text-gold' : 'text-stone-400 group-hover:text-gold'">
-                        <path d="m6 9 6 6 6-6" />
-                    </svg>
-                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-gold transition-all duration-200"
-                        x-show="activeMenu === 'divisi'"
-                        x-cloak
-                        x-transition:enter="transition ease-out duration-150"
-                        x-transition:enter-start="opacity-0 scale-x-0"
-                        x-transition:enter-end="opacity-100 scale-x-100"></span>
+                    @if (request()->routeIs('divisi.*'))
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-gold"></span>
+                    @endif
                 </a>
 
                 {{-- Item: Galeri (Direct Link) --}}
-                <a href="{{ route('home') }}#galeri"
+                <a href="{{ route('galeri.index') }}"
                     @mouseenter="scheduleClose()"
                     @click="closeMenuImmediately()"
-                    class="relative h-full flex items-center transition text-sm sm:text-sm font-medium text-stone-300 hover:text-gold focus:outline-none">
+                    class="relative h-full flex items-center transition text-sm sm:text-sm font-medium focus:outline-none {{ request()->routeIs('galeri.*') ? 'text-gold' : 'text-stone-300 hover:text-gold' }}">
                     <span>Galeri</span>
+                    @if (request()->routeIs('galeri.*'))
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-gold"></span>
+                    @endif
                 </a>
 
                 {{-- Item: Kontak --}}
-                <a href="#kontak"
+                <a href="{{ route('kontak.index') }}"
                     @mouseenter="scheduleClose()"
                     @click="closeMenuImmediately()"
-                    class="relative h-full flex items-center transition text-sm sm:text-sm font-medium text-stone-300 hover:text-gold focus:outline-none">
+                    class="relative h-full flex items-center transition text-sm sm:text-sm font-medium focus:outline-none {{ request()->routeIs('kontak.*') ? 'text-gold' : 'text-stone-300 hover:text-gold' }}">
                     <span>Kontak</span>
+                    @if (request()->routeIs('kontak.*'))
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-gold"></span>
+                    @endif
                 </a>
             </nav>
 
@@ -300,17 +229,16 @@
                                 <a href="{{ route('tentang') }}#sejarah" @click="mobileOpen = false"
                                     class="block py-2 px-2 rounded-md text-stone-300 hover:text-gold hover:bg-white/5 transition">
                                     <span class="block text-sm font-bold text-white">Sejarah &amp; Asal-Usul</span>
-                                    <span class="block text-[11px] text-stone-400 mt-0.5">Rekam jejak berdiri sejak 1998</span>
+                                    @if (filled($navProfile?->sejarah))
+                                        <span class="block text-[11px] text-stone-400 mt-0.5 line-clamp-1">{{ \Illuminate\Support\Str::limit($navProfile->sejarah, 60) }}</span>
+                                    @endif
                                 </a>
                                 <a href="{{ route('tentang') }}#visi-misi" @click="mobileOpen = false"
                                     class="block py-2 px-2 rounded-md text-stone-300 hover:text-gold hover:bg-white/5 transition">
-                                    <span class="block text-sm font-bold text-white">Visi, Misi &amp; Nilai Korsa</span>
-                                    <span class="block text-[11px] text-stone-400 mt-0.5">Tabah, Terampil, Tangguh, Lestari</span>
-                                </a>
-                                <a href="{{ route('tentang') }}#syal-kuning" @click="mobileOpen = false"
-                                    class="block py-2 px-2 rounded-md text-stone-300 hover:text-gold hover:bg-white/5 transition">
-                                    <span class="block text-sm font-bold text-white">Filosofi Syal Kuning</span>
-                                    <span class="block text-[11px] text-stone-400 mt-0.5">Makna kehormatan &amp; tempaan rimbawan</span>
+                                    <span class="block text-sm font-bold text-white">Visi &amp; Misi Pengabdian</span>
+                                    @if (filled($navProfile?->visi))
+                                        <span class="block text-[11px] text-stone-400 mt-0.5 line-clamp-1">{{ \Illuminate\Support\Str::limit($navProfile->visi, 60) }}</span>
+                                    @endif
                                 </a>
                             </div>
                         </div>
@@ -332,16 +260,18 @@
                                 x-transition:enter-start="opacity-0 -translate-y-1"
                                 x-transition:enter-end="opacity-100 translate-y-0"
                                 class="pl-4 pr-2 pb-2.5 space-y-1 mt-1">
-                                @foreach ($kegiatans as $kegiatan)
-                                    <a href="{{ route('kegiatan') }}{{ $kegiatan->url ?? '#katalog' }}" @click="mobileOpen = false"
+                                @foreach ($navActivities as $activity)
+                                    <a href="{{ route('kegiatan.show', $activity->slug) }}" @click="mobileOpen = false"
                                         class="block py-2 px-2 rounded-md text-stone-300 hover:text-gold hover:bg-white/5 transition">
-                                        <span class="block text-sm font-bold text-white">{{ $kegiatan->title }}</span>
-                                        <span class="block text-[11px] text-stone-400 mt-0.5 line-clamp-1">{{ $kegiatan->desc }}</span>
+                                        <span class="block text-sm font-bold text-white">{{ $activity->title }}</span>
+                                        @if (filled($activity->description))
+                                            <span class="block text-[11px] text-stone-400 mt-0.5 line-clamp-1">{{ \Illuminate\Support\Str::limit(strip_tags((string) $activity->description), 70) }}</span>
+                                        @endif
                                     </a>
                                 @endforeach
                                 <a href="{{ route('kegiatan') }}" @click="mobileOpen = false"
                                     class="block py-2 px-2 rounded-md text-sm text-gold font-bold hover:underline transition">
-                                    Lihat semuanya kegiatan &rarr;
+                                    Lihat semua kegiatan &rarr;
                                 </a>
                             </div>
                         </div>
@@ -353,47 +283,25 @@
                             <span aria-hidden="true" class="text-stone-500">&rarr;</span>
                         </a>
 
-                        {{-- Accordion: Divisi --}}
-                        <div class="py-1">
-                            <button type="button" @click="openSub = openSub === 'divisi' ? null : 'divisi'"
-                                class="w-full py-2.5 px-2 flex items-center justify-between text-left font-bold transition"
-                                :class="openSub === 'divisi' ? 'text-gold' : 'text-stone-200 hover:text-gold'">
-                                <span>Divisi</span>
-                                <svg class="size-4 transition-transform duration-200"
-                                    :class="openSub === 'divisi' ? 'rotate-180 text-gold' : 'text-stone-400'"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                            <div x-show="openSub === 'divisi'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 -translate-y-1"
-                                x-transition:enter-end="opacity-100 translate-y-0"
-                                class="pl-4 pr-2 pb-2.5 space-y-1 mt-1">
-                                @foreach ($divisis as $divisi)
-                                    <a href="{{ route('home') }}{{ $divisi->url ?? '#divisi' }}" @click="mobileOpen = false"
-                                        class="block py-2 px-2 rounded-md text-stone-300 hover:text-gold hover:bg-white/5 transition">
-                                        <span class="block text-sm font-bold text-white">{{ $divisi->title }}</span>
-                                        <span class="block text-[11px] text-stone-400 mt-0.5 line-clamp-1">{{ $divisi->desc }}</span>
-                                    </a>
-                                @endforeach
-                                <a href="{{ route('home') }}#divisi" @click="mobileOpen = false"
-                                    class="block py-2 px-2 rounded-md text-sm text-gold font-bold hover:underline transition">
-                                    Lihat semua divisi &rarr;
-                                </a>
-                            </div>
-                        </div>
+                        {{-- Direct Link: Divisi --}}
+                        <a href="{{ route('divisi.index') }}" @click="mobileOpen = false"
+                            class="py-3 px-2 flex items-center justify-between font-bold transition {{ request()->routeIs('divisi.*') ? 'text-gold' : 'text-stone-200 hover:text-gold' }}">
+                            <span>Divisi</span>
+                            <span aria-hidden="true" class="text-stone-500">&rarr;</span>
+                        </a>
 
                         {{-- Direct Link: Galeri --}}
-                        <a href="{{ route('home') }}#galeri" @click="mobileOpen = false"
-                            class="py-3 px-2 flex items-center justify-between text-stone-200 hover:text-gold font-bold transition">
+                        <a href="{{ route('galeri.index') }}" @click="mobileOpen = false"
+                            class="py-3 px-2 flex items-center justify-between font-bold transition {{ request()->routeIs('galeri.*') ? 'text-gold' : 'text-stone-200 hover:text-gold' }}">
                             <span>Galeri</span>
+                            <span aria-hidden="true" class="text-stone-500">&rarr;</span>
                         </a>
 
                         {{-- Direct Link: Kontak --}}
-                        <a href="#kontak" @click="mobileOpen = false"
-                            class="py-3 px-2 flex items-center justify-between text-stone-200 hover:text-gold font-bold transition">
+                        <a href="{{ route('kontak.index') }}" @click="mobileOpen = false"
+                            class="py-3 px-2 flex items-center justify-between font-bold transition {{ request()->routeIs('kontak.*') ? 'text-gold' : 'text-stone-200 hover:text-gold' }}">
                             <span>Kontak</span>
+                            <span aria-hidden="true" class="text-stone-500">&rarr;</span>
                         </a>
                     </nav>
                 </div>
@@ -415,193 +323,118 @@
             <div class="w-full px-6 lg:px-30 py-8 lg:py-10">
                 
                 {{-- Slot: Tentang --}}
-                <div x-show="activeMenu === 'tentang'" class="w-full grid grid-cols-9 gap-8 items-start">
-                    {{-- Col 1: Identity & Stats --}}
+                <div x-show="activeMenu === 'tentang'" class="w-full grid grid-cols-6 gap-8 items-start">
+                    {{-- Col 1: Identity & Stats (DB-driven) --}}
                     <div class="col-span-3 pr-2">
-                        <span class="text-gold text-sm font-bold tracking-widest uppercase">Tentang</span>
-                        <p class="text-sm text-stone-800 leading-relaxed mt-2.5">
-                            Perhimpunan Mahasiswa Pecinta Alam Politeknik STIA LAN Bandung, berdiri sebagai wahana pembinaan karakter mandiri, ketangguhan fisik, dan pelestarian ekologi.
-                        </p>
-                        <div class="border-t border-white/10 mt-6 pt-4 grid grid-cols-2 gap-4">
+                        <span class="text-gold text-sm font-bold tracking-widest uppercase">
+                            Tentang {{ $navProfile?->displayName() ?? 'SEMAR RIMBA' }}
+                        </span>
+                        @if (filled($navProfile?->deskripsi_singkat))
+                            <p class="text-sm text-stone-800 leading-relaxed mt-2.5 line-clamp-3">
+                                {{ $navProfile->deskripsi_singkat }}
+                            </p>
+                        @endif
+                        <div class="border-t border-stone-200 mt-6 pt-4 grid grid-cols-2 gap-4">
                             <div>
-                                <span class="block text-2xl font-black leading-none">32</span>
-                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">angkatan</span>
+                                <span class="block text-2xl font-black leading-none">{{ $navPengurusCount }}</span>
+                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">pengurus</span>
                             </div>
                             <div>
-                                <span class="block text-2xl font-black leading-none">5</span>
+                                <span class="block text-2xl font-black leading-none">{{ $navDivisis->count() }}</span>
                                 <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">divisi</span>
                             </div>
                         </div>
                     </div>
 
-                    {{-- Col 2: Organisasi --}}
+                    {{-- Col 2: Organisasi (Matches /tentang sections & DB) --}}
                     <div class="col-span-3">
-                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Organisasi</span>
-                        <a href="{{ route('tentang') }}#sejarah" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
+                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Halaman Tentang</span>
+                        <a href="{{ route('tentang') }}#sejarah" @click="closeMenuImmediately()" class="block py-3 border-b border-stone-200/80 hover:pl-1 transition-all group">
                             <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Sejarah &amp; Asal-Usul</h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Rekam jejak berdirinya Semar Rimba sejak 1998</p>
+                            @if (filled($navProfile?->sejarah))
+                                <p class="text-sm text-stone-800 mt-0.5 leading-relaxed line-clamp-1">{{ \Illuminate\Support\Str::limit($navProfile->sejarah, 75) }}</p>
+                            @endif
                         </a>
-                        <a href="{{ route('tentang') }}#visi-misi" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Visi, Misi &amp; Nilai Korsa</h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Tabah, Terampil, Tangguh, dan Lestari</p>
-                        </a>
-                        <a href="{{ route('tentang') }}#syal-kuning" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Filosofi Syal Kuning</h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Makna kehormatan dan ikatan persaudaraan rimbawan</p>
-                        </a>
-                    </div>
-
-                    {{-- Col 3: Jejak --}}
-                    <div class="col-span-3">
-                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Jejak &amp; Koordinasi</span>
-                        <a href="{{ route('home') }}#rangkaian" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Tahapan Kaderisasi</h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Pendidikan dasar hingga penyematan syal kuning</p>
-                        </a>
-                        <a href="#kontak" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Sekretariat</h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Pusat koordinasi &amp; narahubung rimbawan</p>
+                        <a href="{{ route('tentang') }}#visi-misi" @click="closeMenuImmediately()" class="block py-3 border-b border-stone-200/80 hover:pl-1 transition-all group">
+                            <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Visi &amp; Misi Pengabdian</h4>
+                            @if (filled($navProfile?->visi))
+                                <p class="text-sm text-stone-800 mt-0.5 leading-relaxed line-clamp-1">{{ \Illuminate\Support\Str::limit($navProfile->visi, 75) }}</p>
+                            @endif
                         </a>
                     </div>
                 </div>
 
                 {{-- Slot: Kegiatan --}}
-                <div x-show="activeMenu === 'kegiatan'" class="w-full grid grid-cols-12 gap-8 items-start">
-                    {{-- Col 1: Identity & Stats --}}
+                <div x-show="activeMenu === 'kegiatan'" class="w-full grid grid-cols-9 gap-8 items-start">
+                    {{-- Col 1: Identity & Stats (DB-driven) --}}
                     <div class="col-span-3 pr-2">
                         <span class="text-gold text-sm font-bold tracking-widest uppercase">Kegiatan</span>
                         <p class="text-sm text-stone-800 leading-relaxed mt-2.5">
-                            Aktivitas penjelajahan alam bebas, pembinaan ketahanan mental rimbawan, serta aksi kepedulian lingkungan hidup nusantara.
+                            Aktivitas penjelajahan alam bebas, pembinaan ketahanan mental rimbawan, serta aksi kepedulian lingkungan hidup.
                         </p>
-                        <div class="border-t border-white/10 mt-6 pt-4 grid grid-cols-2 gap-4">
+                        <div class="border-t border-stone-200 mt-6 pt-4 grid grid-cols-2 gap-4">
                             <div>
-                                <span class="block text-2xl font-black leading-none">100+</span>
-                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">ekspedisi</span>
+                                <span class="block text-2xl font-black leading-none">{{ $navActivitiesCount }}</span>
+                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">kegiatan</span>
                             </div>
                             <div>
-                                <span class="block text-2xl font-black leading-none">4</span>
-                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">agenda utama</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Col 2: Kaderisasi & Kegiatan Utama --}}
-                    <div class="col-span-3">
-                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Kaderisasi</span>
-                        @foreach ($kegiatans as $kegiatan)
-                            <a href="{{ route('kegiatan') }}{{ $kegiatan->url ?? '#katalog' }}" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                                <div class="flex items-center gap-2">
-                                    <h4 class="text-sm font-bold group-hover:text-gold transition-colors truncate">
-                                        {{ $kegiatan->title }}
-                                    </h4>
-                                </div>
-                                <p class="text-sm text-stone-800 mt-0.5 leading-relaxed line-clamp-2">
-                                    {{ $kegiatan->desc ?? 'Kegiatan resmi kepecintaan alam dan kaderisasi rimbawan SEMAR RIMBA.' }}
-                                </p>
-                            </a>
-                        @endforeach
-                    </div>
-
-                    {{-- Col 3: Aksi & Lihat Semua --}}
-                    <div class="col-span-3">
-                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Aksi &amp; Jejak</span>
-                        <a href="{{ route('kegiatan') }}#arsip" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold group-hover:text-gold transition-colors">Arsip &amp; Rekam Jejak</h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Catatan agenda lapangan, pemetaan jalur, dan dokumentasi resmi</p>
-                        </a>
-                        <a href="{{ route('kegiatan') }}" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold text-gold group-hover:underline flex items-center gap-1 transition-colors">
-                                <span>Lihat semuanya kegiatan</span>
-                                <span>&rarr;</span>
-                            </h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Telusuri seluruh dokumentasi dan agenda rimbawan</p>
-                        </a>
-                    </div>
-
-                    {{-- Col 4: Featured Activity Card --}}
-                    <div class="col-span-3">
-                        <div class="relative aspect-[4/3] rounded-lg border border-white/10 overflow-hidden flex flex-col justify-end p-5 text-white shadow-xs group">
-                            <img src="{{ asset('images/gambar1.webp') }}" alt="Kegiatan Semar Rimba" class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#080A08]/95 via-[#080A08]/45 to-transparent"></div>
-                            <span class="relative z-10 text-[11px] text-gold font-bold uppercase tracking-wider">Pendidikan Dasar</span>
-                            <h4 class="relative z-10 text-sm font-black mt-1 leading-snug">Tempaan fisik &amp; mental rimbawan baru</h4>
-                            <a href="{{ route('kegiatan') }}#sorotan" @click="closeMenuImmediately()" class="relative z-10 text-sm text-gold font-semibold mt-3 hover:underline flex items-center gap-1">
-                                <span>Lihat kegiatan lainnya</span>
-                                <span>&rarr;</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Slot: Divisi --}}
-                <div x-show="activeMenu === 'divisi'" class="w-full grid grid-cols-12 gap-8 items-start">
-                    {{-- Col 1: Identity & Stats --}}
-                    <div class="col-span-3 pr-2">
-                        <span class="text-gold text-sm font-bold tracking-widest uppercase">Divisi</span>
-                        <p class="text-sm text-stone-800 leading-relaxed mt-2.5">
-                            Spesialisasi penjelajahan alam bebas yang menjadi fondasi kompetensi teknis, disiplin keselamatan, dan penguasaan medan setiap rimbawan.
-                        </p>
-                        <div class="border-t border-white/10 mt-6 pt-4 grid grid-cols-2 gap-4">
-                            <div>
-                                <span class="block text-2xl font-black leading-none">5</span>
-                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">spesialisasi</span>
-                            </div>
-                            <div>
-                                <span class="block text-2xl font-black leading-none">100%</span>
-                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">disiplin SOP</span>
+                                <span class="block text-2xl font-black leading-none">{{ $navActivityCategoryCount }}</span>
+                                <span class="block text-[11px] font-bold text-stone-800 uppercase tracking-widest mt-1.5">kategori</span>
                             </div>
                         </div>
                     </div>
 
-                    {{-- Col 2: Matra Terbuka --}}
+                    {{-- Col 2: Kegiatan Terbaru (DB-driven) --}}
                     <div class="col-span-3">
-                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Matra Terbuka</span>
-                        @foreach ($divisis->take(3) as $divisi)
-                            <a href="{{ route('home') }}{{ $divisi->url ?? '#divisi' }}" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                                <h4 class="text-sm font-bold group-hover:text-gold transition-colors">
-                                    {{ $divisi->title }}
+                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Kegiatan Terbaru</span>
+                        @forelse ($navActivities as $activity)
+                            <a href="{{ route('kegiatan.show', $activity->slug) }}" @click="closeMenuImmediately()" class="block py-3 border-b border-stone-200/80 hover:pl-1 transition-all group">
+                                <h4 class="text-sm font-bold group-hover:text-gold transition-colors truncate">
+                                    {{ $activity->title }}
                                 </h4>
-                                <p class="text-sm text-stone-800 mt-0.5 leading-relaxed line-clamp-1">
-                                    {{ $divisi->desc ?? 'Spesialisasi penjelajahan alam bebas SEMAR RIMBA.' }}
-                                </p>
+                                @if (filled($activity->description))
+                                    <p class="text-sm text-stone-800 mt-0.5 leading-relaxed line-clamp-2">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags((string) $activity->description), 90) }}
+                                    </p>
+                                @endif
                             </a>
-                        @endforeach
-                    </div>
-
-                    {{-- Col 3: Speleologi, Konservasi, & Lihat Semua --}}
-                    <div class="col-span-3">
-                        <span class="text-[11px] font-bold text-stone-800 uppercase tracking-widest mb-2 block">Eksplorasi &amp; Advokasi</span>
-                        @foreach ($divisis->slice(3) as $divisi)
-                            <a href="{{ route('home') }}{{ $divisi->url ?? '#divisi' }}" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                                <h4 class="text-sm font-bold group-hover:text-gold transition-colors">
-                                    {{ $divisi->title }}
-                                </h4>
-                                <p class="text-sm text-stone-800 mt-0.5 leading-relaxed line-clamp-1">
-                                    {{ $divisi->desc ?? 'Spesialisasi penjelajahan alam bebas SEMAR RIMBA.' }}
-                                </p>
-                            </a>
-                        @endforeach
-                        <a href="{{ route('home') }}#divisi" @click="closeMenuImmediately()" class="block py-3 border-b border-white/10 hover:pl-1 transition-all group">
-                            <h4 class="text-sm font-bold text-gold group-hover:underline flex items-center gap-1 transition-colors">
-                                <span>Lihat semua divisi</span>
-                                <span>&rarr;</span>
-                            </h4>
-                            <p class="text-sm text-stone-800 mt-0.5 leading-relaxed">Eksplorasi seluruh kurikulum dan profil spesialisasi matra</p>
+                        @empty
+                            <p class="py-3 text-sm text-stone-600">Belum ada kegiatan aktif.</p>
+                        @endforelse
+                        <a href="{{ route('kegiatan') }}" @click="closeMenuImmediately()" class="inline-flex items-center gap-1 pt-3 text-sm font-bold text-gold hover:underline">
+                            <span>Lihat semua kegiatan</span>
+                            <span>&rarr;</span>
                         </a>
                     </div>
 
-                    {{-- Col 4: Featured Division Card --}}
+                    {{-- Col 3: Featured Activity Card (DB-driven) --}}
                     <div class="col-span-3">
-                        <div class="relative aspect-[4/3] rounded-lg border border-white/10 overflow-hidden flex flex-col justify-end p-5 text-white shadow-xs group">
-                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="Divisi Semar Rimba" class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#080A08]/95 via-[#080A08]/45 to-transparent"></div>
-                            <span class="relative z-10 text-[11px] text-gold font-bold uppercase tracking-wider">Matra Lapangan</span>
-                            <h4 class="relative z-10 text-sm font-black mt-1 leading-snug">Disiplin &amp; keselamatan di segala medan</h4>
-                            <a href="{{ route('home') }}#divisi" @click="closeMenuImmediately()" class="relative z-10 text-sm text-gold font-semibold mt-3 hover:underline flex items-center gap-1">
-                                <span>Lihat profil divisi</span>
-                                <span>&rarr;</span>
-                            </a>
-                        </div>
+                        @if ($navFeaturedActivity)
+                            <div class="relative aspect-[4/3] rounded-lg border border-stone-200 overflow-hidden flex flex-col justify-end p-5 text-white shadow-xs group bg-stone-900">
+                                <img src="{{ filled($navFeaturedActivity->image_url) ? $navFeaturedActivity->image_url : asset('images/no-image.jpg') }}"
+                                    alt="{{ $navFeaturedActivity->title }}"
+                                    class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#080A08]/95 via-[#080A08]/45 to-transparent"></div>
+                                @if (filled($navFeaturedActivity->category))
+                                    <span class="relative z-10 text-[11px] text-gold font-bold uppercase tracking-wider">{{ $navFeaturedActivity->category }}</span>
+                                @endif
+                                <h4 class="relative z-10 text-sm font-black mt-1 leading-snug line-clamp-2">{{ $navFeaturedActivity->title }}</h4>
+                                <a href="{{ route('kegiatan.show', $navFeaturedActivity->slug) }}" @click="closeMenuImmediately()" class="relative z-10 text-sm text-gold font-semibold mt-3 hover:underline flex items-center gap-1">
+                                    <span>Lihat detail kegiatan</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        @else
+                            <div class="relative aspect-[4/3] rounded-lg border border-stone-200 overflow-hidden flex flex-col justify-end p-5 text-white shadow-xs group bg-stone-900">
+                                <img src="{{ asset('images/gambar1.webp') }}" alt="Kegiatan Semar Rimba" class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#080A08]/95 via-[#080A08]/45 to-transparent"></div>
+                                <h4 class="relative z-10 text-sm font-black leading-snug">Kegiatan SEMAR RIMBA</h4>
+                                <a href="{{ route('kegiatan') }}" @click="closeMenuImmediately()" class="relative z-10 text-sm text-gold font-semibold mt-3 hover:underline flex items-center gap-1">
+                                    <span>Lihat kegiatan lainnya</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -614,26 +447,37 @@
         {{ $slot }}
     </main>
 
-    {{-- Section 5: Footer (Identitas Organisasi, Navigasi Penting, Kontak & Media Sosial) --}}
-    @php($profile = \App\Models\OrganizationProfile::current())
+    {{-- Section 5: Footer (Identitas Organisasi, Navigasi Penting, Divisi, Kontak & Media Sosial) --}}
+    @php
+        $footerDescription = filled($profile?->deskripsi_singkat)
+            ? $profile->deskripsi_singkat
+            : 'Unit Kegiatan Mahasiswa Pecinta Alam SEMAR RIMBA hadir sebagai wahana pembentukan karakter mandiri dan kepemimpinan rimbawan muda.';
+        $contactAlamat = $profile?->alamat;
+        $contactMaps = $profile?->google_maps_url;
+        $contactEmail = $profile?->email;
+        $contactTelepon = $profile?->telepon;
+        $contactWhatsapp = $profile?->whatsapp;
+        $contactInstagram = $profile?->instagram_url;
+        $contactTiktok = $profile?->tiktok_url;
+        $hasContactInfo = filled($contactAlamat) || filled($contactMaps) || filled($contactEmail) || filled($contactTelepon) || filled($contactWhatsapp) || filled($contactInstagram) || filled($contactTiktok);
+    @endphp
     <footer id="kontak" class="bg-[#080A08] border-t border-stone-800 text-stone-300 py-16">
         <div class="w-full px-6 lg:px-35">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
-                {{-- Column 1: Identity & Motto --}}
+                {{-- Column 1: Identity & Deskripsi Singkat --}}
                 <div class="lg:col-span-4 space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9">
-                            <img src={{ $profile?->logoUrl() ?? asset('images/logo.png') }} alt="{{ $profile?->displayName() ?? 'Semar Rimba' }}">
+                            <img src="{{ $profile?->logoUrl() ?? asset('images/logo.png') }}" alt="{{ $profile?->displayName() ?? 'Semar Rimba' }}" class="size-full object-contain">
                         </div>
                         <div class="flex flex-col">
                             <h3 class="text-base font-black tracking-wider text-white">{{ $profile?->displayName() ?? 'SEMAR RIMBA' }}</h3>
-                            <p class="text-[10px] uppercase tracking-widest text-gold font-bold">POLITEKNIK STIA LAN
-                                BANDUNG</p>
+                            <p class="text-[10px] uppercase tracking-widest text-gold font-bold">POLITEKNIK STIA LAN BANDUNG</p>
                         </div>
                     </div>
 
-                    <p class="text-sm text-stone-400 leading-relaxed">
-                        {{ $profile?->deskripsi_singkat ?? 'Unit Kegiatan Mahasiswa Pecinta Alam Politeknik STIA LAN Bandung. Berdiri sejak tahun 1998 (dummy), sebagai wadah eksplorasi kealaman nusantara, pembinaan karakter kemandirian mahasiswa, ketangguhan fisik, dan kepedulian kelestarian lingkungan hidup.' }}
+                    <p class="text-sm text-stone-400 leading-relaxed text-pretty">
+                        {{ $footerDescription }}
                     </p>
                 </div>
 
@@ -642,8 +486,7 @@
                     <h4 class="text-sm font-bold uppercase tracking-widest text-white">NAVIGASI PENTING</h4>
                     <ul class="space-y-2 text-sm text-stone-400 font-medium">
                         <li><a href="{{ route('home') }}" class="hover:text-gold transition">Beranda</a></li>
-                        <li><a href="{{ route('tentang') }}" class="hover:text-gold transition">Tentang Kami</a>
-                        </li>
+                        <li><a href="{{ route('tentang') }}" class="hover:text-gold transition">Tentang Kami</a></li>
                         <li><a href="{{ route('kegiatan') }}" class="hover:text-gold transition">Kegiatan &amp; Pengabdian</a></li>
                         <li><a href="{{ route('berita.index') }}" class="hover:text-gold transition">Berita &amp; Kabar</a></li>
                         <li><a href="{{ route('home') }}#divisi" class="hover:text-gold transition">Divisi</a></li>
@@ -651,71 +494,126 @@
                     </ul>
                 </div>
 
-                {{-- Column 3: 4 Matra & Disiplin --}}
+                {{-- Column 3: Divisi (Dinamis dari database dengan fallback) --}}
                 <div class="lg:col-span-2 space-y-3">
                     <h4 class="text-sm font-bold uppercase tracking-widest text-white">DIVISI</h4>
                     <ul class="space-y-2 text-sm text-stone-400 font-medium">
-                        <li><a href="{{ route('home') }}#divisi" class="hover:text-gold transition">Gunung Hutan</a></li>
-                        <li><a href="{{ route('home') }}#divisi" class="hover:text-gold transition">Panjat Tebing</a></li>
-                        <li><a href="{{ route('home') }}#divisi" class="hover:text-gold transition">Susur Gua</a></li>
-                        <li><a href="{{ route('home') }}#divisi" class="hover:text-gold transition">Arung Jeram</a></li>
-                        <li><a href="{{ route('home') }}#divisi" class="hover:text-gold transition">SAR &amp; Konservasi</a></li>
+                        @foreach ($navDivisis as $divisi)
+                            <li>
+                                <a href="{{ route('home') }}{{ $divisi->url ?? '#divisi' }}" class="hover:text-gold transition">
+                                    {{ $divisi->title }}
+                                </a>
+                            </li>
+                        @endforeach
                     </ul>
                 </div>
 
-                {{-- Column 4: Kontak & Media Sosial --}}
-                                <div class="lg:col-span-3 space-y-3">
-                                    <?php
-                                        $contactEmail = $profile?->email;
-                                        $contactTelepon = $profile?->telepon;
-                                        $contactWhatsapp = $profile?->whatsapp;
-                                        $contactInstagram = $profile?->instagram_url;
-                                        $contactTiktok = $profile?->tiktok_url;
-                                        $contactAlamat = $profile?->alamat;
-                                    ?>
-                                    <h4 class="text-sm font-bold uppercase tracking-widest text-white">KONTAK & MEDIA</h4>
-                                    @if (filled($contactAlamat))
-                                        <p class="text-sm text-stone-400 leading-relaxed">
-                                            {!! nl2br(e($contactAlamat)) !!}
-                                        </p>
-                                    @endif
-                                    @if (filled($profile?->google_maps_url))
-                                        <a href="{{ $profile->google_maps_url }}" target="_blank" rel="noopener noreferrer"
-                                            class="inline-flex items-center gap-1 text-xs font-bold text-gold hover:underline">
-                                            <span>Lihat di Google Maps</span>
-                                            <span>&rarr;</span>
-                                        </a>
-                                    @endif
-                                    <div class="pt-1 space-y-1 text-sm">
-                                        @if (filled($contactEmail))
-                                            <p class="text-stone-300">Surel: <a href="mailto:{{ $contactEmail }}"
-                                                    class="text-gold font-semibold hover:underline">{{ $contactEmail }}</a></p>
-                                        @endif
-                                        @if (filled($contactTelepon))
-                                            <p class="text-stone-300">Telepon: <span class="text-gold font-semibold">{{ $contactTelepon }}</span></p>
-                                        @endif
-                                        @if (filled($contactWhatsapp))
-                                            <p class="text-stone-300">WhatsApp: <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contactWhatsapp) }}"
-                                                    target="_blank" rel="noopener noreferrer"
-                                                    class="text-gold font-semibold hover:underline">{{ $contactWhatsapp }}</a></p>
-                                        @endif
-                                        @if (filled($contactInstagram))
-                                            <p class="text-stone-300">Instagram: <a href="{{ $contactInstagram }}"
-                                                    target="_blank" rel="noopener noreferrer"
-                                                    class="text-gold font-semibold hover:underline">{{ '@'.ltrim(basename(rtrim($contactInstagram, '/')), '@') }}</a></p>
-                                        @endif
-                                        @if (filled($contactTiktok))
-                                            <p class="text-stone-300">TikTok: <a href="{{ $contactTiktok }}"
-                                                    target="_blank" rel="noopener noreferrer"
-                                                    class="text-gold font-semibold hover:underline">{{ '@'.ltrim(basename(rtrim($contactTiktok, '/')), '@') }}</a></p>
+                {{-- Column 4: Kontak & Media Sosial (Hanya tampil jika data tersedia) --}}
+                @if ($hasContactInfo)
+                    <div class="lg:col-span-3 space-y-3.5">
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-white">KONTAK &amp; MEDIA</h4>
+
+                        <ul class="space-y-2.5 text-sm text-stone-300">
+                            @if (filled($contactAlamat))
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
+                                        <circle cx="12" cy="11" r="2.25" />
+                                    </svg>
+                                    <div class="space-y-1">
+                                        <p class="text-stone-400 leading-relaxed">{!! nl2br(e($contactAlamat)) !!}</p>
+                                        @if (filled($contactMaps))
+                                            <a href="{{ $contactMaps }}" target="_blank" rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-1 text-xs font-bold text-gold hover:underline">
+                                                <span>Lihat di Google Maps</span>
+                                                <span aria-hidden="true">&rarr;</span>
+                                            </a>
                                         @endif
                                     </div>
-                                </div>
+                                </li>
+                            @elseif (filled($contactMaps))
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
+                                        <circle cx="12" cy="11" r="2.25" />
+                                    </svg>
+                                    <a href="{{ $contactMaps }}" target="_blank" rel="noopener noreferrer"
+                                        class="text-gold font-semibold hover:underline">
+                                        Lihat Lokasi di Google Maps
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (filled($contactEmail))
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
+                                    <a href="mailto:{{ $contactEmail }}" class="text-stone-300 hover:text-gold transition break-all">
+                                        {{ $contactEmail }}
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (filled($contactTelepon))
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+                                    </svg>
+                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactTelepon) }}" class="text-stone-300 hover:text-gold transition">
+                                        {{ $contactTelepon }}
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (filled($contactWhatsapp))
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                                    </svg>
+                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contactWhatsapp) }}"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="text-stone-300 hover:text-gold transition">
+                                        {{ $contactWhatsapp }}
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (filled($contactInstagram))
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                    </svg>
+                                    <a href="{{ $contactInstagram }}" target="_blank" rel="noopener noreferrer"
+                                        class="text-stone-300 hover:text-gold transition">
+                                        {{ '@'.ltrim(basename(rtrim($contactInstagram, '/')), '@') }}
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (filled($contactTiktok))
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="size-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                                    </svg>
+                                    <a href="{{ $contactTiktok }}" target="_blank" rel="noopener noreferrer"
+                                        class="text-stone-300 hover:text-gold transition">
+                                        {{ '@'.ltrim(basename(rtrim($contactTiktok, '/')), '@') }}
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                @endif
             </div>
 
             {{-- Copyright & Tagline Bar --}}
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
-                <p>&copy; {{ date('Y') }} UKM Mapala Semar Rimba Politeknik STIA LAN Bandung. Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} UKM Mapala {{ $profile?->displayName() ?? 'Semar Rimba' }} Politeknik STIA LAN Bandung. Seluruh hak cipta dilindungi.</p>
             </div>
         </div>
     </footer>
