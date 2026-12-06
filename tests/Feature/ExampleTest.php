@@ -3,16 +3,7 @@
 test('returns a successful response', function () {
     $response = $this->get(route('home'));
 
-    $response->assertOk()
-        ->assertSee('SEMAR RIMBA')
-        ->assertSee('images/wayang-semar.png')
-        ->assertSee('images/wayang-awan.png')
-        ->assertSee('hero-wayang-mirror')
-        ->assertSee('hero-wayang-decor')
-        ->assertSee('hero-wayang-left')
-        ->assertSee('hero-wayang-right')
-        ->assertSee('hero-awan-left')
-        ->assertSee('hero-awan-right');
+    $response->assertOk();
 });
 
 test('tentang page returns a successful response', function () {

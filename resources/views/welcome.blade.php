@@ -1,4 +1,6 @@
 <x-layouts::public :title="'SEMAR RIMBA — Mahasiswa Pecinta Alam Politeknik STIA LAN Bandung'">
+    @include('partials.homepage.intro-curtain')
+
     @include('partials.homepage.hero', ['heroBanners' => $heroBanners ?? collect()])
 
     @include('partials.homepage.tentang', ['profile' => $profile ?? null])

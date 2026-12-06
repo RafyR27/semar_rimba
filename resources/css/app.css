@@ -241,86 +241,6 @@ select:focus[data-flux-control] {
     pointer-events: none;
 }
 
-.hero-wayang-decor {
-    position: absolute;
-    pointer-events: none;
-    user-select: none;
-    z-index: 5;
-}
-
-.hero-wayang-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.hero-wayang-mirror {
-    transform: scaleX(-1);
-}
-
-@keyframes wayangFloatLeft {
-    0%,
-    100% {
-        transform: translateY(0) rotate(-0.8deg);
-    }
-    50% {
-        transform: translateY(-10px) rotate(1.1deg);
-    }
-}
-
-@keyframes wayangFloatRight {
-    0%,
-    100% {
-        transform: translateY(-3px) rotate(0.9deg);
-    }
-    50% {
-        transform: translateY(-13px) rotate(-1deg);
-    }
-}
-
-@keyframes awanDriftLeft {
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-    50% {
-        transform: translateX(18px);
-    }
-}
-
-@keyframes awanDriftRight {
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-    50% {
-        transform: translateX(-18px);
-    }
-}
-
-.hero-wayang-left {
-    transform-origin: bottom center;
-    animation: wayangFloatLeft 6.8s ease-in-out infinite;
-    will-change: transform;
-}
-
-.hero-wayang-right {
-    transform-origin: bottom center;
-    animation: wayangFloatRight 8.2s ease-in-out -2.4s infinite;
-    will-change: transform;
-}
-
-.hero-awan-left {
-    animation: awanDriftLeft 11s ease-in-out infinite;
-    will-change: transform;
-}
-
-.hero-awan-right {
-    animation: awanDriftRight 13s ease-in-out -4s infinite;
-    will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .hero-backdrop-enter,
     .hero-title-enter,
@@ -329,15 +249,6 @@ select:focus[data-flux-control] {
     .hero-cta-enter,
     .hero-stat-enter {
         animation: heroFadeGentle 260ms ease-out 0ms both;
-    }
-
-    .hero-wayang-left,
-    .hero-wayang-right,
-    .hero-awan-left,
-    .hero-awan-right {
-        animation: none !important;
-        transform: none !important;
-        will-change: auto;
     }
 }
 
@@ -390,4 +301,62 @@ select:focus[data-flux-control] {
         transform: none !important;
         transition: none !important;
     }
+}
+
+/* Homepage Intro Curtain (Wayang Semar Reveal) */
+.semar-intro-curtain {
+    transform: translate3d(0, 0, 0);
+    transition: transform 850ms cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.semar-intro-curtain.is-opening {
+    transform: translate3d(0, -100%, 0);
+    pointer-events: none;
+}
+
+@keyframes introWayangEnter {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes introWayangSway {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-1.5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(1.5deg);
+    }
+}
+
+@keyframes introLabelEnter {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.intro-wayang-enter {
+    animation: introWayangEnter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-wayang-sway {
+    transform-origin: bottom center;
+    animation: introWayangSway 2.4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.intro-label-enter {
+    animation: introLabelEnter 520ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
 }
