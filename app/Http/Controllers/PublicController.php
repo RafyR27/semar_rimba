@@ -207,9 +207,10 @@ class PublicController extends Controller
                 $query->where('category', $selectedCategory);
             })
             ->when($searchQuery !== '', function ($query) use ($searchQuery): void {
-                $query->where(function ($subQuery) use ($searchQuery): void {
-                    $subQuery->where('title', 'like', "%{$searchQuery}%")
-                        ->orWhere('location', 'like', "%{$searchQuery}%");
+                $pattern = '%'.mb_strtolower($searchQuery).'%';
+                $query->where(function ($subQuery) use ($pattern): void {
+                    $subQuery->whereRaw('LOWER(title) LIKE ?', [$pattern])
+                        ->orWhereRaw('LOWER(location) LIKE ?', [$pattern]);
                 });
             })
             ->ordered()

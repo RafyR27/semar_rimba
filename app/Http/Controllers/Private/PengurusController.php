@@ -21,11 +21,12 @@ class PengurusController extends Controller
 
         $penguruses = Pengurus::query()
             ->with('divisi')
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($subQuery) use ($search) {
-                    $subQuery->where('nama', 'like', "%{$search}%")
-                        ->orWhere('nim', 'like', "%{$search}%")
-                        ->orWhere('jabatan', 'like', "%{$search}%");
+            ->when($search !== '', function ($query) use ($search): void {
+                $pattern = '%'.mb_strtolower($search).'%';
+                $query->where(function ($subQuery) use ($pattern): void {
+                    $subQuery->whereRaw('LOWER(nama) LIKE ?', [$pattern])
+                        ->orWhereRaw('LOWER(nim) LIKE ?', [$pattern])
+                        ->orWhereRaw('LOWER(jabatan) LIKE ?', [$pattern]);
                 });
             })
             ->when($divisiId, fn ($query) => $query->where('divisi_id', $divisiId))

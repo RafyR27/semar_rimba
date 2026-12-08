@@ -18,7 +18,10 @@ class DivisiController extends Controller
 
         $divisis = Divisi::query()
             ->withCount('pengurus')
-            ->when($search !== '', fn ($query) => $query->where('nama', 'like', "%{$search}%"))
+            ->when($search !== '', function ($query) use ($search): void {
+                $pattern = '%'.mb_strtolower($search).'%';
+                $query->whereRaw('LOWER(nama) LIKE ?', [$pattern]);
+            })
             ->orderBy('nama')
             ->paginate(10)
             ->withQueryString();
