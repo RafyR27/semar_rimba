@@ -22,10 +22,11 @@ class UserManagementController extends Controller
 
         $users = User::query()
             ->when($search !== '', function ($query) use ($search): void {
-                $query->where(function ($subQuery) use ($search): void {
+                $pattern = '%'.mb_strtolower($search).'%';
+                $query->where(function ($subQuery) use ($pattern): void {
                     $subQuery
-                        ->where('name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%");
+                        ->whereRaw('LOWER(name) LIKE ?', [$pattern])
+                        ->orWhereRaw('LOWER(email) LIKE ?', [$pattern]);
                 });
             })
             ->when(in_array($role, ['admin', 'staff', 'penulis'], true), function ($query) use ($role): void {
